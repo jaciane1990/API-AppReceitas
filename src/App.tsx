@@ -81,7 +81,6 @@ function App() {
     }
   };
 
-  // Função para abrir detalhes com fade e scroll topo
   const openDetails = (id: number) => {
     setFade('out');
     setTimeout(async () => {
@@ -91,7 +90,6 @@ function App() {
     }, 300);
   };
 
-  // Função para voltar à lista com fade e scroll topo
   const goBack = () => {
     setFade('out');
     setTimeout(() => {
@@ -156,13 +154,15 @@ function App() {
             >
               <img src={recipe.image} alt={recipe.name} />
               <h2>{recipe.name}</h2>
-              <p><strong>Tipo:</strong> {recipe.cuisine}</p>
-              <p><strong>Preparo:</strong> {recipe.prepTimeMinutes} min</p>
-              <p><strong>Cozimento:</strong> {recipe.cookTimeMinutes} min</p>
-              <p><strong>Porções:</strong> {recipe.servings}</p>
-              <p><strong>Kcal:</strong> {recipe.caloriesPerServing}</p>
-              <p><strong>Nota:</strong> {recipe.rating}</p>
-              <p><strong>Dificuldade:</strong> {recipe.difficulty}</p>
+
+              <div className="card-info">
+                <div><span className="icon">🍽️</span>{recipe.cuisine}</div>
+                <div><span className="icon">⏱️</span>{recipe.prepTimeMinutes + recipe.cookTimeMinutes} min</div>
+                <div><span className="icon">🍴</span>{recipe.servings} porções</div>
+                <div><span className="icon">🔥</span>{recipe.caloriesPerServing} kcal</div>
+                <div><span className="icon">⭐</span>{recipe.rating}</div>
+                <div><span className="icon">👨‍🍳</span>{recipe.difficulty}</div>
+              </div>
             </div>
           ))}
         </div>
